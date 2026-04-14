@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="McwdZta.Api/McwdZta.Api.csproj" />
+  <Project Path="McwdZta.Application/McwdZta.Application.csproj" />
+  <Project Path="McwdZta.Core/McwdZta.Core.csproj" />
+  <Project Path="McwdZta.Infrastructure/McwdZta.Infrastructure.csproj" />
+  <Project Path="McwdZta.Tests/McwdZta.Tests.csproj" />
+</Solution>

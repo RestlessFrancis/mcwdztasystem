@@ -1,0 +1,6 @@
+/* MCWD ZTA Swagger Theme */
+.swagger-ui { background-color: #050505; color: #eee; }
+.swagger-ui .topbar { background-color: #000; border-bottom: 2px solid #ef4444; }
+.swagger-ui .info .title { color: #ef4444; font-family: 'JetBrains Mono', monospace; }
+.swagger-ui .opblock.opblock-post { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; }
+/* This makes Swagger look like a part of your security project rather than a generic tool */

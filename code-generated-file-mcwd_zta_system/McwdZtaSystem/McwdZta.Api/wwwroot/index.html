@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCWD ZTA AUTHORITY | CONTROL PANEL</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505; --panel: #0c0c0c; --border: rgba(255, 255, 255, 0.08);
+            --green: #22c55e; --red: #ef4444; --blue: #3b82f6; --yellow: #f59e0b;
+        }
+        html, body { 
+            margin: 0; padding: 0; height: 100vh; width: 100vw; 
+            overflow: hidden; background-color: var(--bg); color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex; flex-direction: column;
+        }
+        header {
+            height: 70px; display: flex; justify-content: space-between; align-items: center;
+            padding: 0 30px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+        }
+        main {
+            display: grid; grid-template-columns: 2.2fr 1fr; gap: 20px;
+            padding: 20px; flex-grow: 1; min-height: 0;
+        }
+        .left-col { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+        .panel { 
+            background: var(--panel); border: 1px solid var(--border); 
+            padding: 15px; display: flex; flex-direction: column; min-height: 0;
+        }
+        .panel-h { font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+        .status-pill { padding: 6px 16px; border: 1px solid var(--green); color: var(--green); font-weight: bold; font-size: 0.75rem; }
+        .status-pill.compromised { border-color: var(--red); color: var(--red); animation: blink 1.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.4; } }
+        .segment-map { display: flex; justify-content: space-around; align-items: center; padding: 20px 0; }
+        .seg-node { border: 1px solid var(--blue); padding: 10px 20px; font-size: 0.6rem; color: var(--blue); }
+        .seg-node.compromised { border-color: var(--red); color: var(--red); background: rgba(239,68,68,0.1); }
+        .seg-line { flex-grow: 1; height: 1px; background: var(--border); margin: 0 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+        th { text-align: left; color: #444; padding: 8px; border-bottom: 1px solid var(--border); }
+        td { padding: 12px 8px; border-bottom: 1px solid #111; }
+        .charts-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 220px; flex-shrink: 0; }
+        .chart-box { position: relative; height: 100%; width: 100%; }
+        .info-row { display: flex; justify-content: space-between; font-size: 0.65rem; margin-bottom: 8px; }
+        .log-container { flex-grow: 1; overflow-y: auto; font-size: 0.65rem; }
+        .log-entry { padding: 6px 8px; border-left: 2px solid var(--blue); margin-bottom: 4px; background: rgba(59, 130, 246, 0.05); }
+        .log-entry.Critical { border-color: var(--red); color: var(--red); background: rgba(239, 68, 68, 0.08); }
+        .log-entry.Success { border-color: var(--green); color: var(--green); background: rgba(34, 197, 94, 0.05); }
+        button { background: transparent; border: 1px solid #333; color: #888; padding: 5px 10px; font-size: 0.6rem; cursor: pointer; text-transform: uppercase; }
+        button:hover { border-color: #fff; color: #fff; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1 style="margin:0; font-size: 1.1rem; letter-spacing: 1px;">MCWD ZTA AUTHORITY</h1>
+        <div style="font-size: 0.6rem; color: #555;">SECURITY ENGINE // COMPONENT 03: BEHAVIORAL ANALYTICS</div>
+    </div>
+    
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px; margin-right: 20px;">
+        <div style="font-size: 0.5rem; color: #555;">SYSTEM TRUST INTEGRITY</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:100px; height:4px; background: #111; border: 1px solid var(--border);">
+                <div id="integrity-fill" style="width:100%; height:100%; background: var(--green); transition: 0.5s;"></div>
+            </div>
+            <span id="integrity-percent" style="font-size: 0.7rem; color: var(--green); min-width: 35px;">100%</span>
+        </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+        <div id="global-status" class="status-pill">SECURED</div>
+        <button onclick="resetSystem()">RESET SYSTEM</button>
+    </div>
+</header>
+
+<main>
+    <div class="left-col">
+        <div class="panel">
+            <div class="panel-h">Micro-Segmentation Status (Logical Isolation)</div>
+            <div class="segment-map">
+                <div id="map-SEG-NORTH" class="seg-node">SEG-NORTH</div>
+                <div class="seg-line"></div>
+                <div id="map-SEG-ISLAND" class="seg-node">SEG-ISLAND</div>
+                <div class="seg-line"></div>
+                <div id="map-SEG-SOUTH" class="seg-node">SEG-SOUTH</div>
+            </div>
+        </div>
+        <div class="panel" style="flex-grow: 1;">
+            <div class="panel-h">Gateway Attestation Matrix</div>
+            <table>
+                <thead><tr><th>NODE ID</th><th>LOCATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+                <tbody id="matrix-body"></tbody>
+            </table>
+        </div>
+        <div class="charts-container">
+            <div class="panel"><div class="panel-h">Hydraulic Pressure (PSI)</div><div class="chart-box"><canvas id="chart-p"></canvas></div></div>
+            <div class="panel"><div class="panel-h">Salinity Levels (PPM)</div><div class="chart-box"><canvas id="chart-s"></canvas></div></div>
+        </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="panel">
+            <div class="panel-h">ZTA Enforcement Engine</div>
+            <div class="info-row"><span>SRAM-PUF ATTESTATION</span><span style="color:var(--green)">ACTIVE</span></div>
+            <div class="info-row"><span>MICRO-SEGMENTATION</span><span style="color:var(--red)">ENFORCED</span></div>
+            <div class="info-row"><span>BEHAVIORAL ANALYTICS</span><span style="color:var(--blue)">MONITORING</span></div>
+        </div>
+        <div class="panel" style="flex-grow: 1;">
+            <div class="panel-h" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>Authority Audit Logs</span>
+                <button onclick="downloadForensics()" style="color:var(--blue); border-color:var(--blue);">EXPORT REPORT</button>
+            </div>
+            <div id="log-list" class="log-container"></div>
+        </div>
+    </div>
+</main>
+
+<script>
+    let pChart, sChart;
+    const maxPoints = 25;
+    const gatewayIds = ["GW-MANDAUE-01", "GW-LAPULAPU-02", "GW-CEBU-03"];
+    const colors = ['#3b82f6', '#ef4444', '#10b981'];
+
+    function initCharts() {
+        pChart = new Chart(document.getElementById('chart-p'), {
+            type: 'line',
+            data: { labels: [], datasets: gatewayIds.map((id, i) => ({ label: id, data: [], borderColor: colors[i], borderWidth: 1.5, tension: 0.3, pointRadius: 0 })) },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { display: false }, y: { min: 0, max: 120 } }, plugins: { legend: { display: false } } }
+        });
+        sChart = new Chart(document.getElementById('chart-s'), {
+            type: 'line',
+            data: { labels: [], datasets: gatewayIds.map((id, i) => ({ label: id, data: [], borderColor: colors[i], borderWidth: 1.5, tension: 0.3, pointRadius: 0 })) },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { display: false }, y: { min: 0, max: 2 } }, plugins: { legend: { display: false } } }
+        });
+    }
+
+    async function update() {
+        try {
+            const [gRes, lRes] = await Promise.all([fetch('/api/gateways'), fetch('/api/logs')]);
+            const gateways = await gRes.json();
+            const logs = await lRes.json();
+
+            // Calculate Integrity
+            const breachedCount = gateways.filter(g => g.isUnderAttack || g.IsUnderAttack).length;
+            const integrity = Math.max(0, 100 - (breachedCount * 33.3));
+            document.getElementById('integrity-fill').style.width = integrity + "%";
+            document.getElementById('integrity-percent').innerText = Math.round(integrity) + "%";
+
+            // Status UI
+            const isComp = breachedCount > 0;
+            document.getElementById('global-status').innerText = isComp ? "COMPROMISED" : "SECURED";
+            document.getElementById('global-status').className = isComp ? "status-pill compromised" : "status-pill";
+
+            // Map
+            document.querySelectorAll('.seg-node').forEach(node => {
+                const segId = node.id.replace('map-', '');
+                node.classList.toggle('compromised', gateways.some(g => (g.segment === segId || g.Segment === segId) && (g.isUnderAttack || g.IsUnderAttack)));
+            });
+
+            // Table
+            document.getElementById('matrix-body').innerHTML = gateways.map(g => `
+                <tr>
+                    <td><b>${g.id || g.Id}</b></td>
+                    <td>${g.location || g.Location}</td>
+                    <td style="color:${(g.isUnderAttack || g.IsUnderAttack) ? 'var(--red)' : 'var(--green)'}">
+                        ${(g.isUnderAttack || g.IsUnderAttack) ? '● QUARANTINED' : '● VERIFIED'}
+                    </td>
+                    <td><button onclick="inject('${g.id || g.Id}')">Inject</button><button onclick="verifyPUF('${g.id || g.Id}')">Verify</button></td>
+                </tr>`).join('');
+
+            // Logs
+            document.getElementById('log-list').innerHTML = logs.map(l => `
+                <div class="log-entry ${l.level || l.Level}">[${new Date(l.timestamp || l.Timestamp).toLocaleTimeString()}] ${l.message || l.Message}</div>`).join('');
+
+            updateGraphData(gateways);
+        } catch (e) { console.error("Poll fail", e); }
+    }
+
+    function updateGraphData(gateways) {
+        const time = new Date().toLocaleTimeString();
+        [pChart, sChart].forEach(chart => {
+            if (chart.data.labels.length > maxPoints) { chart.data.labels.shift(); chart.data.datasets.forEach(d => d.data.shift()); }
+            chart.data.labels.push(time);
+        });
+        gateways.forEach(g => {
+            pChart.data.datasets.find(d => d.label === (g.id || g.Id)).data.push(g.pressure || g.Pressure);
+            sChart.data.datasets.find(d => d.label === (g.id || g.Id)).data.push(g.salinity || g.Salinity);
+        });
+        pChart.update('none'); sChart.update('none');
+    }
+
+    async function inject(id) { await fetch('/api/simulate-attack', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gatewayId: id }) }); update(); }
+    async function verifyPUF(id) { await fetch('/api/logs/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ Level: "Success", Message: `PUF Verified: ${id} (0x${Math.random().toString(16).slice(2, 6).toUpperCase()})` }) }); update(); }
+    async function resetSystem() { await fetch('/api/reset', { method: 'POST' }); location.reload(); }
+
+    async function downloadForensics() {
+        try {
+            const [gRes, lRes] = await Promise.all([fetch('/api/gateways'), fetch('/api/logs')]);
+            const gateways = await gRes.json();
+            const logs = await lRes.json();
+            const report = {
+                reportID: "MCWD-ZTA-" + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                timestamp: new Date().toISOString(),
+                systemIntegrity: document.getElementById('integrity-percent').innerText,
+                activeQuarantines: gateways.filter(g => g.isUnderAttack || g.IsUnderAttack).map(g => g.id || g.Id),
+                forensicLogs: logs,
+                telemetrySnapshot: gateways
+            };
+            const blob = new Blob([JSON.stringify(report, null, 4)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `MCWD_Report_${Date.now()}.json`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        } catch (e) { console.error("Export fail", e); }
+    }
+
+    initCharts();
+    setInterval(update, 2000);
+    update();
+</script>
+</body>
+</html>

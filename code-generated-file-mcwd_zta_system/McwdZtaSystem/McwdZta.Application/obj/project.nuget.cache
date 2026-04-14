@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "K/pFRARgUkE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Francis\\Desktop\\code-generated-file-mcwd_zta_system\\McwdZtaSystem\\McwdZta.Application\\McwdZta.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Francis\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512",
+    "C:\\Users\\Francis\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.5\\microsoft.extensions.dependencyinjection.abstractions.10.0.5.nupkg.sha512",
+    "C:\\Users\\Francis\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.5\\microsoft.extensions.logging.abstractions.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

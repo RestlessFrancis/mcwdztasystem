@@ -1,0 +1,11 @@
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\bin\Debug\net10.0\McwdZta.Core.deps.json
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\bin\Debug\net10.0\McwdZta.Core.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\bin\Debug\net10.0\McwdZta.Core.pdb
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.AssemblyInfoInputs.cache
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.AssemblyInfo.cs
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.csproj.CoreCompileInputs.cache
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\refint\McwdZta.Core.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\McwdZta.Core.pdb
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Core\obj\Debug\net10.0\ref\McwdZta.Core.dll

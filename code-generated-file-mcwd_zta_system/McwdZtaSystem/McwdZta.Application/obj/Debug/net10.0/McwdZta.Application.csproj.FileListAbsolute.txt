@@ -1,0 +1,15 @@
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.csproj.AssemblyReference.cache
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.AssemblyInfoInputs.cache
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.AssemblyInfo.cs
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.csproj.CoreCompileInputs.cache
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\bin\Debug\net10.0\McwdZta.Application.deps.json
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\bin\Debug\net10.0\McwdZta.Application.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\bin\Debug\net10.0\McwdZta.Application.pdb
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\bin\Debug\net10.0\McwdZta.Core.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\bin\Debug\net10.0\McwdZta.Core.pdb
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta..43D50047.Up2Date
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\refint\McwdZta.Application.dll
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\McwdZta.Application.pdb
+C:\Users\Francis\Desktop\code-generated-file-mcwd_zta_system\McwdZtaSystem\McwdZta.Application\obj\Debug\net10.0\ref\McwdZta.Application.dll
